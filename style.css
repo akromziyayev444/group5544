@@ -1,0 +1,71 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(270deg, #ff6ec4, #7873f5, #4ade80, #facc15);
+  background-size: 800% 800%;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  animation: bgMove 15s ease infinite;
+}
+
+h1 {
+  font-size: 3.5rem;
+  color: #fff;
+  text-align: center;
+  padding: 20px 50px;
+  border-radius: 25px;
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  animation: glow 2s infinite alternate, pulse 3s infinite ease-in-out,
+    wiggle 6s infinite ease-in-out;
+}
+
+/* Fon animatsiyasi */
+@keyframes bgMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Matn yaltirash */
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #ff6ec4, 0 0 20px #7873f5, 0 0 30px #4ade80;
+  }
+  to {
+    text-shadow: 0 0 20px #facc15, 0 0 40px #ff6ec4, 0 0 60px #7873f5;
+  }
+}
+
+/* Pulsatsiya (katta-kichik bo‘lish) */
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Yengil tebranish */
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(2deg);
+  }
+  75% {
+    transform: rotate(-2deg);
+  }
+}
